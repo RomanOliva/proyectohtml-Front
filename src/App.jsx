@@ -13,6 +13,7 @@ import Admin from './pages/Admin'
 import { agregarAlCarrito, contarItems, quitarDelCarrito } from './utils/carrito'
 import AccesoDenegado from './pages/AccesoDenegado'
 import RutaProtegida from './routes/RutaProtegida'
+import MisCompras from './pages/MisCompras'
 
 export default function App() {
   const [carrito, setCarrito] = useState([])
@@ -36,6 +37,9 @@ export default function App() {
             <Route path="/admin" element={<Admin />} />
           </Route>
           <Route path="/acceso-denegado" element={<AccesoDenegado />} />
+          <Route element={<RutaProtegida roles={['CLIENTE', 'ADMIN']} />}>
+            <Route path="/mis-compras" element={<MisCompras />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

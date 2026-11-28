@@ -2,11 +2,16 @@ import { Table } from 'react-bootstrap'
 import Button from '../atoms/Button'
 import Text from '../atoms/Text'
 
-function AdminOrdenesTable({ ordenes, onView }) {
+function AdminOrdenesTable({
+  ordenes,
+  onView,
+  mostrarCliente = true,
+  textoVacio = 'No hay órdenes registradas.',
+}) {
   if (ordenes.length === 0) {
     return (
       <div className="panel-dark text-center">
-        <Text className="mb-0">No hay órdenes registradas.</Text>
+        <Text className="mb-0">{textoVacio}</Text>
       </div>
     )
   }
@@ -18,7 +23,7 @@ function AdminOrdenesTable({ ordenes, onView }) {
           <tr>
             <th>N° Orden</th>
             <th>Fecha</th>
-            <th>Cliente</th>
+            {mostrarCliente && <th>Cliente</th>}
             <th>Total</th>
             <th>Acciones</th>
           </tr>
@@ -28,7 +33,7 @@ function AdminOrdenesTable({ ordenes, onView }) {
             <tr key={o.id}>
               <td>#{o.id}</td>
               <td>{new Date(o.fecha).toLocaleString('es-CL')}</td>
-              <td>{o.correo}</td>
+              {mostrarCliente && <td>{o.correo}</td>}
               <td>{o.total} Platinum</td>
               <td>
                 <Button size="sm" variant="outline-info" onClick={() => onView(o)}>

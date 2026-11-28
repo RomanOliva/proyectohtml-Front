@@ -1,7 +1,7 @@
 export const ordenes = [
   {
     id: 1001,
-    correo: 'cliente1@correo.cl',
+    correo: 'cliente@test.cl',
     fecha: '2026-11-18T15:30:00Z',
     total: 500,
     detalles: [
@@ -20,7 +20,7 @@ export const ordenes = [
   },
   {
     id: 1003,
-    correo: 'cliente1@correo.cl',
+    correo: 'cliente@test.cl',
     fecha: '2026-11-20T18:45:00Z',
     total: 300,
     detalles: [

@@ -31,6 +31,7 @@ function NavBar({ cantidadCarrito = 0 }) {
                 <Nav.Link as={NavLink} to="/contacto">Contáctenos</Nav.Link>
                 <Nav.Link as={NavLink} to="/productos">Productos</Nav.Link>
                 <Nav.Link as={NavLink} to="/carrito">Carrito ({cantidadCarrito})</Nav.Link>
+                {tieneRol('CLIENTE', 'ADMIN') && <Nav.Link as={NavLink} to="/mis-compras">Mis compras</Nav.Link>}
               </>
             )}
             {puedeVerPanel && <Nav.Link as={NavLink} to="/admin">Panel</Nav.Link>}
