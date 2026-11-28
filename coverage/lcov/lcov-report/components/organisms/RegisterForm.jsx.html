@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">60% </span>
+                <span class="strong">50% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>9/15</span>
+                <span class='fraction'>10/20</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">40% </span>
+                <span class="strong">41.66% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>4/10</span>
+                <span class='fraction'>5/12</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">66.66% </span>
+                <span class="strong">52.94% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>8/12</span>
+                <span class='fraction'>9/17</span>
             </div>
         
             
@@ -139,7 +139,15 @@
 <a name='L74'></a><a href='#L74'>74</a>
 <a name='L75'></a><a href='#L75'>75</a>
 <a name='L76'></a><a href='#L76'>76</a>
-<a name='L77'></a><a href='#L77'>77</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -150,11 +158,18 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
@@ -200,6 +215,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -225,12 +241,19 @@ import FormField from '../molecules/FormField'
 &nbsp;
 function RegisterForm({ onRegister }) {
   const [exito, setExito] = useState(false)
+  const [errorServidor, setErrorServidor] = useState('')
   const { register, handleSubmit, getValues, reset, formState: { errors } } = useForm()
 &nbsp;
-  const enviar = (<span class="fstat-no" title="function not covered" >datos)</span> =&gt; {
-<span class="cstat-no" title="statement not covered" >    if (onRegister) <span class="cstat-no" title="statement not covered" >onRegister(datos)</span></span>
-<span class="cstat-no" title="statement not covered" >    setExito(true)</span>
-<span class="cstat-no" title="statement not covered" >    reset()</span>
+  const enviar = <span class="fstat-no" title="function not covered" >async (d</span>atos) =&gt; {
+<span class="cstat-no" title="statement not covered" >    setErrorServidor('')</span>
+<span class="cstat-no" title="statement not covered" >    try {</span>
+<span class="cstat-no" title="statement not covered" >      if (onRegister) <span class="cstat-no" title="statement not covered" >await onRegister(datos)</span></span>
+<span class="cstat-no" title="statement not covered" >      setExito(true)</span>
+<span class="cstat-no" title="statement not covered" >      reset()</span>
+    } catch (e) {
+<span class="cstat-no" title="statement not covered" >      setExito(false)</span>
+<span class="cstat-no" title="statement not covered" >      setErrorServidor(e.message)</span>
+    }
   }
 &nbsp;
   return (
@@ -280,6 +303,7 @@ function RegisterForm({ onRegister }) {
       /&gt;
 &nbsp;
       {exito &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >&lt;Alert variant="success"&gt;¡Cuenta creada con éxito! Ya puedes iniciar sesión.&lt;/Alert&gt;}</span>
+      {errorServidor &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >&lt;Alert variant="danger"&gt;{errorServidor}&lt;/Alert&gt;}</span>
 &nbsp;
       &lt;Button type="submit" variant="info" className="w-100"&gt;Registrarse&lt;/Button&gt;
 &nbsp;
@@ -298,7 +322,7 @@ export default RegisterForm
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-19T02:42:48.161Z
+                at 2026-11-28T22:20:41.519Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
