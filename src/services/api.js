@@ -1,5 +1,5 @@
-export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
-export const USAR_MOCK = import.meta.env.VITE_USAR_MOCK !== 'false'
+export const API_URL = import.meta.env?.VITE_API_URL ?? 'http://localhost:8080'
+export const USAR_MOCK = import.meta.env?.VITE_USAR_MOCK !== 'false'
 
 export async function request(ruta, { method = 'GET', body } = {}) {
   const token = localStorage.getItem('token')

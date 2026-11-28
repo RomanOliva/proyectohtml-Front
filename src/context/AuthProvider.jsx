@@ -4,6 +4,7 @@ import { decodificarToken } from '../utils/token'
 import { AuthContext } from './authContext'
 
 const CLAVE = 'token'
+const MAX_TIMEOUT = 2147483647
 
 // Lee el token guardado y arma la sesion. Sino devuelve null.
 function leerSesion() {
@@ -46,7 +47,8 @@ export function AuthProvider({ children }) {
   // Cierra la sesion sola cuando el token vence
   useEffect(() => {
     if (!sesion) return undefined
-    const id = setTimeout(cerrarSesion, sesion.exp * 1000 - Date.now())
+    const ms = Math.min(sesion.exp * 1000 - Date.now(), MAX_TIMEOUT)
+const id = setTimeout(cerrarSesion, ms)
     return () => clearTimeout(id)
   }, [sesion, cerrarSesion])
 
