@@ -19,6 +19,7 @@ export default function App() {
 
   const agregar = (producto) => setCarrito((c) => agregarAlCarrito(c, producto))
   const quitar = (id) => setCarrito((c) => quitarDelCarrito(c, id))
+  const vaciar = () => setCarrito([])
 
   return (
     <>
@@ -27,7 +28,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/productos" element={<Productos onAdd={agregar} />} />
-          <Route path="/carrito" element={<Carrito carrito={carrito} onRemove={quitar} />} />
+          <Route path="/carrito" element={<Carrito carrito={carrito} onRemove={quitar} onClear={vaciar} />} />
           <Route path="/contacto" element={<Contacto />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
