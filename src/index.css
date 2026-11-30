@@ -249,6 +249,7 @@ body {
   width: 56px; height: 56px; flex-shrink: 0; object-fit: cover;
   border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2);
 }
+.imagen-previa { width: 140px; height: 140px; display: block; margin-top: 4px; }
 .admin-producto__nombre { margin: 0; font-family: var(--fuente-pixel); font-size: 1.3rem; color: var(--c-main); text-shadow: 0 0 8px rgba(89, 194, 197, 0.35); }
 .admin-producto__desc {
   margin: 0; font-size: .8rem; color: rgba(255, 255, 255, 0.6); max-width: 360px;

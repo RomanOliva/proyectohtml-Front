@@ -1,12 +1,17 @@
+import { useState } from 'react'
 import { Alert, Form, Modal } from 'react-bootstrap'
 import { useForm } from 'react-hook-form'
+import { imgbbConfigurado, subirImagen, validarImagen } from '../../services/imagenService'
 import Button from '../atoms/Button'
+import Image from '../atoms/Image'
 import FormField from '../molecules/FormField'
 
 const URL_VALIDA = /^(https?:\/\/|\/)/
 
 function AdminProductoModal({ producto, categorias, guardando, error, onSave, onCancel }) {
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const [subiendo, setSubiendo] = useState(false)
+  const [errorImagen, setErrorImagen] = useState(null)
+  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm({
     defaultValues: {
       nombre: producto?.nombre ?? '',
       descripcion: producto?.descripcion ?? '',
@@ -16,6 +21,32 @@ function AdminProductoModal({ producto, categorias, guardando, error, onSave, on
       imagen: producto?.imagen ?? '',
     },
   })
+
+  const imagenActual = watch('imagen')
+
+  const elegirArchivo = async (evento) => {
+    const archivo = evento.target.files?.[0]
+    if (!archivo) return
+    setErrorImagen(null)
+
+    const problema = validarImagen(archivo)
+    if (problema) {
+      setErrorImagen(problema)
+      evento.target.value = ''
+      return
+    }
+
+    setSubiendo(true)
+    try {
+      const url = await subirImagen(archivo)
+      setValue('imagen', url, { shouldValidate: true, shouldDirty: true })
+    } catch (err) {
+      setErrorImagen(err.message)
+    } finally {
+      setSubiendo(false)
+      evento.target.value = ''
+    }
+  }
 
   const enviar = (datos) => onSave({ ...datos, categoriaId: Number(datos.categoriaId) })
 
@@ -106,6 +137,19 @@ function AdminProductoModal({ producto, categorias, guardando, error, onSave, on
             </div>
           </div>
 
+          {imgbbConfigurado() && (
+            <FormField
+              id="producto-archivo"
+              label="Subir imagen (JPG, PNG, WEBP o GIF, máx. 5 MB)"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              disabled={subiendo || guardando}
+              onChange={elegirArchivo}
+              error={errorImagen}
+            />
+          )}
+          {subiendo && <p className="text-info">Subiendo imagen...</p>}
+
           <FormField
             id="producto-imagen"
             label="URL de la imagen (opcional)"
@@ -119,13 +163,17 @@ function AdminProductoModal({ producto, categorias, guardando, error, onSave, on
               },
             })}
           />
+
+          {imagenActual?.trim() && (
+            <Image src={imagenActual.trim()} alt="Vista previa" className="admin-thumb imagen-previa" />
+          )}
         </Modal.Body>
 
         <Modal.Footer>
           <Button type="button" variant="outline-light" disabled={guardando} onClick={onCancel}>
             Cancelar
           </Button>
-          <Button type="submit" variant="info" disabled={guardando}>
+          <Button type="submit" variant="info" disabled={guardando || subiendo}>
             {guardando ? 'Guardando...' : 'Guardar'}
           </Button>
         </Modal.Footer>

@@ -13,21 +13,20 @@ npm install
 cp .envpacopiar .env
 npm run dev
 
-
 La aplicación queda disponible en `http://localhost:5173`
 
 ## Variables de entorno
 
 | `VITE_API_URL` | URL del backend (sin `/api/v1`, aunque si se incluye también funciona) |
 | `VITE_USAR_MOCK` | `true` usa datos de demostración sin backend; `false` usa la API real |
-
-Si `VITE_API_URL` está vacía o `VITE_USAR_MOCK=true`, la tienda funciona en **modo demostración**. 
+| `VITE_IMGBB_KEY` | API key de imgbb para subir imágenes de productos desde el panel de administración|
 
 Para conectar con el backend real:
 
 ```env
 VITE_API_URL="url"
 VITE_USAR_MOCK=false
+VITE_IMGBB_KEY="imgbb"
 ```
 
 ## Autenticación y roles
